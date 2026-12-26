@@ -1,0 +1,1 @@
+{ "name": "bilingual-landing-template", "version": "1.0.0", "private": true, "description": "English/Arabic RTL landing page template for small businesses", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

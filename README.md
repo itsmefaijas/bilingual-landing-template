@@ -1,0 +1,29 @@
+# Bilingual Landing Page Template
+
+A one-page website for a small business in English and Arabic, with proper right-to-left layout. Fill in one file, `site.json`, with your name, services and prices, opening hours, WhatsApp number and map link, and host it free on GitHub Pages.
+
+**Live demo:** https://itsmefaijas.github.io/bilingual-landing-template/ (a sample page for a made-up laundry)
+
+## Features
+
+- English and Arabic with a one-tap switch; the visitor's choice is remembered
+- Services and prices with the right decimals for each currency (3 for OMR, KWD, BHD)
+- Opening hours with an "Open now / Closed now" badge worked out in the business's own time zone (late-night hours past midnight work too)
+- The week starts on Saturday for Gulf currencies, and today is highlighted
+- WhatsApp, call and directions buttons
+- Search engines get schema.org `LocalBusiness` data automatically
+- Safe: all text is inserted as text, links are checked, and mistakes in `site.json` are explained on the page
+
+## Make it yours
+
+1. Fork this repository.
+2. Edit `site.json`: `name`, `tagline`, `about` and `address` take `{ "en": "…", "ar": "…" }`; `hours` uses `"08:00-22:00"` per day (`sun` … `sat`), `"closed"` or two ranges like `"08:00-12:00,16:00-22:00"`.
+3. In Settings → Pages, deploy from `main`.
+
+## Run locally
+
+Serve the folder (for example `npx serve`) so `site.json` can load. Tests: `node --test`.
+
+## License
+
+MIT © Faijas Thacharakkal

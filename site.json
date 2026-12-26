@@ -1,0 +1,18 @@
+{
+  "name": { "en": "Al Fajr Laundry", "ar": "مغسلة الفجر" },
+  "tagline": { "en": "Wash, iron and fold, ready the same day.", "ar": "غسيل وكي وطي، جاهز في نفس اليوم." },
+  "about": { "en": "This is a sample page for a made-up business. Edit site.json to show your own services, prices and opening hours.", "ar": "هذه صفحة تجريبية لنشاط تجاري غير حقيقي. عدّل site.json لعرض خدماتك وأسعارك وساعات العمل." },
+  "currency": "OMR",
+  "timezone": "Asia/Muscat",
+  "whatsapp": "96800000000",
+  "phone": "+96800000000",
+  "map": "https://maps.google.com/?q=Sohar",
+  "address": { "en": "Main Street, Sohar, Oman", "ar": "الشارع الرئيسي، صحار، عُمان" },
+  "services": [
+    { "name": { "en": "Shirt wash and iron", "ar": "غسيل وكي قميص" }, "price": 0.300 },
+    { "name": { "en": "Dishdasha wash and iron", "ar": "غسيل وكي دشداشة" }, "price": 0.500 },
+    { "name": { "en": "Blanket (large)", "ar": "بطانية كبيرة" }, "price": 2.000 },
+    { "name": { "en": "Ironing only, per piece", "ar": "كي فقط، للقطعة" }, "price": 0.150 }
+  ],
+  "hours": { "sat": "08:00-22:00", "sun": "08:00-22:00", "mon": "08:00-22:00", "tue": "08:00-22:00", "wed": "08:00-22:00", "thu": "08:00-23:00", "fri": "16:00-22:00" }
+}
