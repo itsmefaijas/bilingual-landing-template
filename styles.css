@@ -11,3 +11,15 @@ section.s{max-width:900px;margin:0 auto;padding:2.5rem 1.2rem}section.s h2{font-
 .contact{display:flex;flex-wrap:wrap;gap:.6rem}
 #err{background:#fde2e4;color:#8a1f2b;padding:.8rem 1.2rem}
 footer{text-align:center;padding:2rem 1rem;color:#5b6b7b;font-size:.85rem;border-top:1px solid #e3eaf2}footer a{color:inherit}
+
+/* v3 features */
+.offer{text-align:center;padding:.5rem 1rem;font-weight:600;background:var(--acc,#1e9fe6);color:#fff}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}.feat{border:1px solid rgba(127,127,127,.25);border-radius:12px;padding:.8rem 1rem}.feat p{margin:.3rem 0 0;opacity:.85}
+.svctools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}.svctools input{flex:1;min-width:10rem;padding:.5rem .7rem;border-radius:10px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit}
+.cats{display:flex;gap:.3rem;flex-wrap:wrap}.cats button{border-radius:999px;padding:.3rem .8rem;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;cursor:pointer}.cats button[aria-pressed=true]{background:var(--acc,#1e9fe6);color:#fff;border-color:transparent}
+.pop{font-style:normal;font-size:.7rem;font-weight:700;margin-inline-start:.4rem;padding:.05rem .45rem;border-radius:999px;background:#f5b301;color:#111}.snote{display:block;opacity:.7;font-size:.8rem}
+.qty{white-space:nowrap;text-align:end}.qty button{width:1.8rem;height:1.8rem;border-radius:50%;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;cursor:pointer}.qty span{display:inline-block;min-width:1.5rem;text-align:center}
+.orderbar{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem 1rem;background:rgba(10,26,47,.95);color:#fff;z-index:9}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+#faqs details{border-bottom:1px solid rgba(127,127,127,.25);padding:.5rem 0}#faqs summary{cursor:pointer;font-weight:600}
+.editor textarea{width:100%;min-height:18rem;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
