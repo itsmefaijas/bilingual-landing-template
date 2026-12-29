@@ -13,7 +13,7 @@ test('open status in Muscat', () => {
   assert.deepEqual(S.status(late, 'Asia/Muscat', at(2027, 1, 2, 23, 0)), { open: true, until: '02:00' });
 });
 test('money, validation, json-ld', () => {
-  assert.equal(S.money(0.3, 'OMR'), '0.300 OMR'); assert.equal(S.money(5, 'AED'), '5.00 AED');
+  assert.equal(S.money(0.3, 'OMR'), '0.300 RO'); assert.equal(S.money(0.3, 'RO'), '0.300 RO'); assert.equal(S.money(5, 'AED'), '5.00 AED');
   assert.ok(S.validate({ name: { en: 'x' }, whatsapp: '+968', map: 'javascript:x', timezone: 'Nowhere/X', hours: { funday: '1' } }).length === 4);
   const j = S.jsonld(site, 'https://example.com'); assert.equal(j['@type'], 'LocalBusiness'); assert.ok(j.openingHours.includes('Fr 16:00-22:00'));
 });
@@ -26,12 +26,12 @@ test('holiday closures', () => {
 });
 test('order message, categories, search, offers, faq', () => {
   const sv = [{ name: { en: 'Shirt', ar: 'قميص' }, price: 0.3, category: { en: 'Wash' } }, { name: { en: 'Blanket' }, price: 2, category: { en: 'Bedding' } }, { name: { en: 'Curtains' }, category: { en: 'Bedding' } }];
-  const o = S.order({ 0: 3, 1: 1 }, sv, 'OMR', 'en'); assert.equal(o.total, 2.9); assert.equal(o.text, 'Hello, I would like to order:\n3 × Shirt = 0.900 OMR\n1 × Blanket = 2.000 OMR\nTotal: 2.900 OMR');
+  const o = S.order({ 0: 3, 1: 1 }, sv, 'OMR', 'en'); assert.equal(o.total, 2.9); assert.equal(o.text, 'Hello, I would like to order:\n3 × Shirt = 0.900 RO\n1 × Blanket = 2.000 RO\nTotal: 2.900 RO');
   assert.ok(!/Total/.test(S.order({ 2: 1 }, sv, 'OMR', 'en').text)); assert.equal(S.order({}, sv, 'OMR', 'en').text, '');
   assert.match(S.order({ 0: 1 }, sv, 'OMR', 'ar').text, /^مرحبًا/);
   assert.deepEqual(S.categories(sv, 'en'), ['Wash', 'Bedding']); assert.deepEqual(S.findServices(sv, 'bla', '', 'en').map(x => x.i), [1]); assert.deepEqual(S.findServices(sv, '', 'Bedding', 'en').map(x => x.i), [1, 2]); assert.deepEqual(S.findServices(sv, 'قميص', '', 'ar').map(x => x.i), [0]);
   assert.ok(S.offerActive({ text: 'x', until: '2027-01-10' }, '2027-01-01')); assert.ok(!S.offerActive({ text: 'x', until: '2026-12-01' }, '2027-01-01'));
   assert.equal(S.faqLd({ faq: [{ q: { en: 'Q?' }, a: { en: 'A.' } }] }).mainEntity[0].acceptedAnswer.text, 'A.');
   assert.equal(S.validate({ name: { en: 'x' }, accent: 'red', closures: [{ date: 'soon' }], gallery: [{ src: 'http://x' }], faq: [{}], offer: { until: 'x' } }).length, 5);
-  assert.match(S.jsonld(site).priceRange, /0.150 OMR - 2.000 OMR/);
+  assert.match(S.jsonld(site).priceRange, /0.150 RO - 2.000 RO/);
 });

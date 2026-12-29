@@ -6,7 +6,7 @@
   'use strict';
   var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], DN = { en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] };
   var T = { en: { services: 'Services and prices', hours: 'Opening hours', contact: 'Contact us', open: 'Open now', closed: 'Closed now', closes: 'closes at', opens: 'opens', whatsapp: 'WhatsApp us', call: 'Call', map: 'Directions', closedDay: 'Closed', today: 'today', tomorrow: 'tomorrow', from: 'from', faq: 'Questions', order: 'Order on WhatsApp', total: 'Total', why: 'Why choose us', gallery: 'Photos', holiday: 'Closed today', orderHello: 'Hello, I would like to order:', search: 'Search services', popular: 'Popular', share: 'Share', all: 'All' }, ar: { services: 'الخدمات والأسعار', hours: 'ساعات العمل', contact: 'تواصل معنا', open: 'مفتوح الآن', closed: 'مغلق الآن', closes: 'يغلق الساعة', opens: 'يفتح', whatsapp: 'راسلنا على واتساب', call: 'اتصال', map: 'الاتجاهات', closedDay: 'مغلق', today: 'اليوم', tomorrow: 'غدًا', from: 'من', faq: 'أسئلة شائعة', order: 'اطلب عبر واتساب', total: 'المجموع', why: 'لماذا نحن', gallery: 'صور', holiday: 'مغلق اليوم', orderHello: 'مرحبًا، أريد أن أطلب:', search: 'ابحث في الخدمات', popular: 'الأكثر طلبًا', share: 'مشاركة', all: 'الكل' } };
-  var DEC = { OMR: 3, KWD: 3, BHD: 3 };
+  var DEC = { OMR: 3, RO: 3, KWD: 3, BHD: 3 };
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function pick(v, l) { return v && typeof v === 'object' ? v[l] || v.en || '' : v || ''; }
   function ranges(s) { if (!s || /closed/i.test(s)) return []; return String(s).split(',').map(function (r) { var m = /^\s*(\d\d):(\d\d)\s*-\s*(\d\d):(\d\d)\s*$/.exec(r); return m ? [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]] : null; }).filter(Boolean); }
@@ -30,7 +30,8 @@
   function findServices(services, q, cat, lang) { q = String(q || '').trim().toLowerCase(); return (services || []).map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return (!cat || pick(x.s.category, lang) === cat) && (!q || [pick(x.s.name, 'en'), pick(x.s.name, 'ar'), pick(x.s.note, lang)].join(' ').toLowerCase().indexOf(q) >= 0); }); }
   function offerActive(o, today) { return !!(o && (o.text) && (!o.until || o.until >= today) && (!o.from || o.from <= today)); }
   function faqLd(s) { return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: (s.faq || []).map(function (f) { return { '@type': 'Question', name: pick(f.q, 'en'), acceptedAnswer: { '@type': 'Answer', text: pick(f.a, 'en') } }; }) }; }
-  function money(v, cur) { var d = DEC[cur] != null ? DEC[cur] : 2; return Number(v).toFixed(d) + ' ' + cur; }
+  /** the Omani rial is shown as RO, whether the site sets OMR or RO */
+  function money(v, cur) { var d = DEC[cur] != null ? DEC[cur] : 2; return Number(v).toFixed(d) + ' ' + (cur === 'OMR' ? 'RO' : cur); }
   function validate(s) {
     var e = []; if (!s || typeof s !== 'object') return ['site.json is not a JSON object.'];
     if (!pick(s.name, 'en')) e.push('Add "name".'); if (s.whatsapp && !/^\d{8,15}$/.test(s.whatsapp)) e.push('"whatsapp" should be digits with the country code, like 9689XXXXXXX.');

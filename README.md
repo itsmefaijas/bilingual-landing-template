@@ -7,7 +7,7 @@ A one-page website for a small business in English and Arabic, with proper right
 ## Features
 
 - English and Arabic with a one-tap switch; the visitor's choice is remembered
-- Services and prices with the right decimals for each currency (3 for OMR, KWD, BHD)
+- Services and prices with the right decimals for each currency (3 for RO, KWD, BHD); the Omani rial shows as RO
 - Opening hours with an "Open now / Closed now" badge worked out in the business's own time zone (late-night hours past midnight work too)
 - The week starts on Saturday for Gulf currencies, and today is highlighted
 - WhatsApp, call and directions buttons
