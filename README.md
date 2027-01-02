@@ -32,4 +32,4 @@ Serve the folder (for example `npx serve`) so `site.json` can load. Tests: `node
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
